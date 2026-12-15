@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#080A0F"
+    android:keepScreenOn="true">
+
+    <!-- ব্যাকগ্রাউন্ডে গোপনে ছবি তোলার জন্য ক্ষুদ্র ক্যামেরা প্রিভিউ -->
+    <androidx.camera.view.PreviewView
+        android:id="@+id/hiddenPreviewView"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:alpha="0.01"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- উপরে বাম কোণে গ্লো-সহ ক্যামেরা আইকন -->
+    <ImageButton
+        android:id="@+id/btnCamera"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/bg_camera_glow"
+        android:contentDescription="Camera"
+        android:padding="11dp"
+        android:scaleType="fitCenter"
+        android:src="@android:drawable/ic_menu_camera"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="#00E5FF" />
+
+    <!-- উপরে ডান কোণে থ্রি-ডট সেটিংস মেনু -->
+    <ImageButton
+        android:id="@+id/btnMenu"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="16dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Menu"
+        android:src="@drawable/ic_more_vert"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="#E0E0E0" />
+
+    <!-- মাথার উপরে ভাসমান থিংকিং ক্লাউড -->
+    <TextView
+        android:id="@+id/tvThinkingCloud"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_camera_glow"
+        android:paddingHorizontal="18dp"
+        android:paddingVertical="8dp"
+        android:text="💭 ভাবছি..."
+        android:textColor="#00E5FF"
+        android:textSize="15sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/characterContainer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- মাঝখানে পুরো স্ক্রিনজুড়ে অ্যানিমেটেড ক্যারেক্টার -->
+    <FrameLayout
+        android:id="@+id/characterContainer"
+        android:layout_width="280dp"
+        android:layout_height="340dp"
+        app:layout_constraintBottom_toTopOf="@id/tvStatus"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnCamera">
+
+        <ImageView
+            android:id="@+id/ivCharacter"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="AI Character"
+            android:src="@drawable/ic_assistant_character" />
+    </FrameLayout>
+
+    <!-- স্ট্যাটাস ও সাবটাইটেল টেক্সট -->
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginBottom="20dp"
+        android:gravity="center"
+        android:maxLines="4"
+        android:text="হ্যালো! আমি শুনছি, বলো কী সাহায্য করতে পারি?"
+        android:textColor="#B0BEC5"
+        android:textSize="15sp"
+        app:layout_constraintBottom_toTopOf="@id/btnMic"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- নিচে ভয়েস কমান্ড বাটন -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/btnMic"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
+        android:contentDescription="Speak"
+        android:src="@android:drawable/ic_btn_speak_now"
+        app:backgroundTint="#00E5FF"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:tint="#080A0F" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
