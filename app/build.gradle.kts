@@ -14,8 +14,8 @@ android {
         versionCode = 1
         versionName = "1.0"
 
-        val geminiKey = System.getenv("GEMINI_API_KEY") ?: ""
-        val emailUrl = System.getenv("EMAIL_SCRIPT_URL") ?: ""
+        val geminiKey = (System.getenv("GEMINI_API_KEY") ?: "").trim().replace("\n", "").replace("\r", "")
+        val emailUrl = (System.getenv("EMAIL_SCRIPT_URL") ?: "").trim().replace("\n", "").replace("\r", "")
         buildConfigField("String", "GEMINI_API_KEY", "\"$geminiKey\"")
         buildConfigField("String", "EMAIL_SCRIPT_URL", "\"$emailUrl\"")
     }
@@ -44,17 +44,14 @@ dependencies {
     implementation("com.google.android.material:material:1.11.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
 
-    // CameraX (ব্যাক ক্যামেরা ও অটো-ফ্ল্যাশের জন্য)
     val cameraxVersion = "1.3.1"
     implementation("androidx.camera:camera-core:$cameraxVersion")
     implementation("androidx.camera:camera-camera2:$cameraxVersion")
     implementation("androidx.camera:camera-lifecycle:$cameraxVersion")
     implementation("androidx.camera:camera-view:$cameraxVersion")
 
-    // Gemini AI SDK
     implementation("com.google.ai.client.generativeai:generativeai:0.9.0")
 
-    // Coroutines & OkHttp (ইমেইল ও ব্যাকগ্রাউন্ড কাজের জন্য)
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
 }
